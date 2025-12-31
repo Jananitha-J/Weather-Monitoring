@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherSphere - Interactive Weather Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header with search and theme toggle -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i>
+                <span>WeatherSphere</span>
+            </div>
+            <div class="search-container">
+                <input type="text" id="locationInput" placeholder="Search city or coordinates...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+                <button id="locationBtn" title="Use current location"><i class="fas fa-location-arrow"></i></button>
+            </div>
+            <div class="header-controls">
+                <button id="themeToggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+                <button id="settingsBtn" class="settings-btn"><i class="fas fa-cog"></i></button>
+            </div>
+        </header>
+
+        <!-- Main weather display -->
+        <main class="main-content">
+            <!-- Current weather card -->
+            <section class="current-weather">
+                <div class="weather-card main-card">
+                    <div class="weather-header">
+                        <div class="location-info">
+                            <h2 id="currentLocation">Loading...</h2>
+                            <p id="currentTime"></p>
+                        </div>
+                        <div class="weather-icon-container">
+                            <div id="weatherIcon" class="weather-icon"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="temperature-display">
+                        <span id="currentTemp">--°</span>
+                        <div class="temp-details">
+                            <span id="feelsLike">Feels like --°</span>
+                            <span id="weatherDescription">--</span>
+                        </div>
+                    </div>
+
+                    <div class="weather-metrics">
+                        <div class="metric">
+                            <i class="fas fa-eye"></i>
+                            <span>Visibility</span>
+                            <span id="visibility">-- km</span>
+                        </div>
+                        <div class="metric">
+                            <i class="fas fa-tint"></i>
+                            <span>Humidity</span>
+                            <span id="humidity">--%</span>
+                        </div>
+                        <div class="metric">
+                            <i class="fas fa-wind"></i>
+                            <span>Wind</span>
+                            <span id="windSpeed">-- km/h</span>
+                        </div>
+                        <div class="metric">
+                            <i class="fas fa-thermometer-half"></i>
+                            <span>Pressure</span>
+                            <span id="pressure">-- hPa</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive features grid -->
+            <section class="features-grid">
+                <!-- Weather radar -->
+                <div class="feature-card radar-card">
+                    <h3><i class="fas fa-satellite-dish"></i> Weather Radar</h3>
+                    <div id="radarMap" class="radar-container">
+                        <div class="radar-animation">
+                            <div class="radar-sweep"></div>
+                            <div class="radar-dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Air quality index -->
+                <div class="feature-card aqi-card">
+                    <h3><i class="fas fa-lungs"></i> Air Quality</h3>
+                    <div class="aqi-display">
+                        <div class="aqi-circle">
+                            <span id="aqiValue">--</span>
+                            <small>AQI</small>
+                        </div>
+                        <div class="aqi-info">
+                            <span id="aqiStatus">Loading...</span>
+                            <div class="aqi-bar">
+                                <div id="aqiProgress" class="aqi-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UV Index -->
+                <div class="feature-card uv-card">
+                    <h3><i class="fas fa-sun"></i> UV Index</h3>
+                    <div class="uv-display">
+                        <div class="uv-meter">
+                            <div id="uvNeedle" class="uv-needle"></div>
+                            <div class="uv-scale">
+                                <span>0</span><span>5</span><span>10+</span>
+                            </div>
+                        </div>
+                        <div class="uv-info">
+                            <span id="uvValue">--</span>
+                            <span id="uvRisk">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather alerts -->
+                <div class="feature-card alerts-card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Weather Alerts</h3>
+                    <div id="weatherAlerts" class="alerts-container">
+                        <div class="no-alerts">
+                            <i class="fas fa-check-circle"></i>
+                            <span>No active alerts</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forecast section -->
+            <section class="forecast-section">
+                <div class="forecast-tabs">
+                    <button class="tab-btn active" data-tab="hourly">24 Hours</button>
+                    <button class="tab-btn" data-tab="daily">7 Days</button>
+                    <button class="tab-btn" data-tab="chart">Temperature Chart</button>
+                </div>
+
+                <div id="hourlyForecast" class="forecast-content active">
+                    <div class="forecast-scroll">
+                        <!-- Hourly forecast items will be populated here -->
+                    </div>
+                </div>
+
+                <div id="dailyForecast" class="forecast-content">
+                    <div class="daily-forecast-grid">
+                        <!-- Daily forecast items will be populated here -->
+                    </div>
+                </div>
+
+                <div id="chartForecast" class="forecast-content">
+                    <canvas id="temperatureChart" width="800" height="300"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <!-- Settings modal -->
+        <div id="settingsModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Settings</h3>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <label>Temperature Unit</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="tempUnit" value="celsius" checked> Celsius</label>
+                            <label><input type="radio" name="tempUnit" value="fahrenheit"> Fahrenheit</label>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label>Wind Speed Unit</label>
+                        <select id="windUnit">
+                            <option value="kmh">km/h</option>
+                            <option value="mph">mph</option>
+                            <option value="ms">m/s</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>Auto-refresh</label>
+                        <select id="refreshInterval">
+                            <option value="300000">5 minutes</option>
+                            <option value="600000">10 minutes</option>
+                            <option value="1800000">30 minutes</option>
+                            <option value="0">Manual</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
